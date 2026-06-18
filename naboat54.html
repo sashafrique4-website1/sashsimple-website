@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Naboat54 | Nana Boateng — Beyond Borders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  /* ── CSS CUSTOM PROPERTIES ── */
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #e8c84a;
+    --gold-dim: rgba(212,175,55,0.15);
+    --gold-dim2: rgba(212,175,55,0.08);
+    --obsidian: #0e0e0e;
+    --obsidian-mid: #1A1A1A;
+    --obsidian-soft: #232323;
+    --white: #FFFFFF;
+    --off-white: #F5F0E8;
+    --muted: rgba(255,255,255,0.45);
+    --border: rgba(212,175,55,0.25);
+    --serif: 'Playfair Display', Georgia, serif;
+    --serif2: 'Cormorant Garamond', serif;
+    --sans: 'DM Sans', sans-serif;
+    --radius: 2px;
+  }
+
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--obsidian);
+    color: var(--white);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(212,175,55,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.22s ease, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  }
+  .cursor.active { width: 18px; height: 18px; }
+  .cursor-ring.active { width: 56px; height: 56px; border-color: var(--gold); }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9000;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.85s cubic-bezier(.16,1,.3,1), transform 0.85s cubic-bezier(.16,1,.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.85s cubic-bezier(.16,1,.3,1), transform 0.85s cubic-bezier(.16,1,.3,1); }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.85s cubic-bezier(.16,1,.3,1), transform 0.85s cubic-bezier(.16,1,.3,1); }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 8000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    transition: background 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.88);
+    backdrop-filter: blur(18px);
+    padding: 1rem 4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-logo-mark {
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--gold);
+    display: grid; place-items: center;
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .nav-links {
+    display: flex; gap: 2.8rem; list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    transform-origin: left;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--obsidian) !important;
+    font-weight: 500 !important;
+    padding: 0.55rem 1.4rem !important;
+    letter-spacing: 0.1em !important;
+    transition: background 0.25s ease, color 0.25s ease !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--obsidian) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    overflow: hidden;
+    padding: 0;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 60% 50%, rgba(212,175,55,0.06) 0%, transparent 70%),
+                linear-gradient(135deg, #0e0e0e 0%, #161208 100%);
+    z-index: 0;
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-left {
+    position: relative; z-index: 2;
+    padding: 12rem 4rem 7rem 5rem;
+    display: flex; flex-direction: column; gap: 2.2rem;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 36px; height: 1px; background: var(--gold);
+  }
+  .hero-h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 6vw, 5.8rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-h1 .outline-text {
+    -webkit-text-stroke: 1px rgba(255,255,255,0.25);
+    color: transparent;
+    font-style: italic;
+  }
+  .hero-sub {
+    font-family: var(--serif2);
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    max-width: 480px;
+    line-height: 1.65;
+  }
+  .hero-actions {
+    display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--obsidian);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1rem 2.4rem;
+    border: none;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s ease;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--obsidian);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(.76,0,.24,1);
+    z-index: 0;
+  }
+  .btn-primary:hover::before { transform: scaleX(1); transform-origin: left; }
+  .btn-primary:hover { color: var(--gold); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    cursor: none;
+    transition: border-color 0.3s ease, color 0.3s ease;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  /* HERO RIGHT — Photo */
+  .hero-right {
+    position: relative; z-index: 2;
+    height: 100vh;
+    display: flex; align-items: flex-end;
+    justify-content: center;
+    padding: 0 2rem 0 0;
+  }
+  .hero-photo-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    height: 90vh;
+    flex-shrink: 0;
+  }
+  .hero-photo-bg {
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 75%;
+    height: 78%;
+    background: linear-gradient(180deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.18) 100%);
+    border: 1px solid var(--border);
+  }
+  .hero-photo {
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 82%;
+    height: 88%;
+    object-fit: cover;
+    object-position: top center;
+    filter: contrast(1.04) saturate(0.95);
+    mask-image: linear-gradient(to top, transparent 0%, black 12%);
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, black 12%);
+  }
+  .hero-photo-badge {
+    position: absolute;
+    top: 18%;
+    right: -20px;
+    background: var(--gold);
+    color: var(--obsidian);
+    padding: 1rem 1.2rem;
+    text-align: center;
+    width: 120px;
+  }
+  .hero-photo-badge strong {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 900;
+    display: block;
+    line-height: 1;
+  }
+  .hero-photo-badge small {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .hero-flag-accent {
+    position: absolute;
+    bottom: 8%; left: -24px;
+    display: flex; gap: 0;
+    flex-direction: column;
+    height: 80px; width: 10px;
+  }
+  .hero-flag-accent span { flex: 1; }
+  .hero-flag-accent span:nth-child(1) { background: #006B3F; }
+  .hero-flag-accent span:nth-child(2) { background: #FCD116; }
+  .hero-flag-accent span:nth-child(3) { background: #CE1126; }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-strip {
+    background: var(--gold);
+    padding: 0.85rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-flex;
+    animation: marquee 24s linear infinite;
+  }
+  .marquee-inner span {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--obsidian);
+    padding: 0 3rem;
+  }
+  .marquee-inner span.dot::before {
+    content: '✦';
+    margin-right: 3rem;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION COMMONS ── */
+  section { position: relative; }
+  .section-pad { padding: 8rem 5rem; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-label::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .section-h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    max-width: 700px;
+  }
+  .section-h2 em { color: var(--gold); font-style: italic; }
+
+  /* ── 54-IMPACT MAP ── */
+  .impact-section {
+    background: var(--obsidian-mid);
+    overflow: hidden;
+  }
+  .impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .impact-left { display: flex; flex-direction: column; gap: 2rem; }
+  .impact-desc {
+    font-family: var(--serif2);
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+    max-width: 420px;
+  }
+
+  /* Continental Progress Bar */
+  .progress-container { display: flex; flex-direction: column; gap: 1.2rem; }
+  .progress-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .progress-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .progress-fraction {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .progress-fraction sub {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    vertical-align: super;
+    font-family: var(--sans);
+  }
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    width: 0%;
+    transition: width 2s cubic-bezier(.16,1,.3,1);
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '';
+    position: absolute; right: 0; top: -3px;
+    width: 12px; height: 12px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--gold);
+  }
+  .progress-legend {
+    display: flex; justify-content: space-between;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .regions-list { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.5rem; }
+  .region-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.3s ease, background 0.3s ease;
+    cursor: default;
+  }
+  .region-row:hover { border-color: var(--border); background: var(--gold-dim2); }
+  .region-row.active { border-color: var(--gold); background: var(--gold-dim); }
+  .region-left { display: flex; align-items: center; gap: 0.75rem; }
+  .region-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+  .region-row.active .region-dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  .region-name { font-size: 0.8rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.6); }
+  .region-row.active .region-name { color: var(--white); }
+  .region-count { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; }
+  .region-row.active .region-count { color: var(--gold); font-weight: 500; }
+
+  /* Africa SVG Map */
+  .impact-map-right { display: flex; flex-direction: column; gap: 2rem; }
+  .africa-map-container {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    background: radial-gradient(ellipse at center, rgba(212,175,55,0.05) 0%, transparent 70%);
+  }
+  .africa-map-container svg { width: 100%; max-width: 360px; height: auto; }
+  .country-highlight {
+    fill: var(--gold);
+    filter: drop-shadow(0 0 8px rgba(212,175,55,0.6));
+    animation: pulseCountry 2.5s ease-in-out infinite;
+  }
+  .country-rest { fill: rgba(255,255,255,0.06); stroke: rgba(212,175,55,0.18); stroke-width: 0.5; transition: fill 0.3s ease; }
+  .country-rest:hover { fill: rgba(212,175,55,0.15); }
+  @keyframes pulseCountry {
+    0%, 100% { filter: drop-shadow(0 0 6px rgba(212,175,55,0.5)); }
+    50% { filter: drop-shadow(0 0 18px rgba(212,175,55,0.9)); }
+  }
+  .map-caption {
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  .map-caption strong { color: var(--gold); }
+  .mission-pulse {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.4rem;
+    border-left: 2px solid var(--gold);
+    background: var(--gold-dim2);
+  }
+  .pulse-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--gold);
+    flex-shrink: 0;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(212,175,55,0); }
+  }
+  .pulse-text { font-size: 0.82rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+  .pulse-text strong { color: var(--gold); }
+
+  /* ── TRIPLE IMPACT ── */
+  .impact-cards-section {
+    background: var(--obsidian);
+    border-top: 1px solid var(--border);
+  }
+  .cards-header {
+    text-align: center;
+    margin-bottom: 4.5rem;
+  }
+  .cards-header .section-label { justify-content: center; }
+  .cards-header .section-label::before { display: none; }
+  .cards-header .section-label::after { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .triple-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .impact-card {
+    background: var(--obsidian);
+    padding: 3.5rem 2.8rem;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    transition: background 0.4s ease;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .impact-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(.16,1,.3,1);
+  }
+  .impact-card:hover { background: var(--obsidian-soft); }
+  .impact-card:hover::before { transform: scaleX(1); }
+  .card-number {
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(212,175,55,0.08);
+    line-height: 1;
+    position: absolute; top: 1.5rem; right: 2rem;
+    transition: color 0.4s ease;
+    letter-spacing: -0.04em;
+  }
+  .impact-card:hover .card-number { color: rgba(212,175,55,0.15); }
+  .card-icon {
+    width: 52px; height: 52px;
+    border: 1px solid var(--border);
+    display: grid; place-items: center;
+    font-size: 1.4rem;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  .impact-card:hover .card-icon { border-color: var(--gold); background: var(--gold-dim); }
+  .card-title {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .card-title em { color: var(--gold); font-style: italic; }
+  .card-body {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+  }
+  .card-metric {
+    display: flex; align-items: baseline; gap: 0.4rem;
+    margin-top: auto; padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .card-metric-num {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .card-metric-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── FOUNDER STORY ── */
+  .story-section { background: var(--obsidian-mid); }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .story-timeline { display: flex; flex-direction: column; position: relative; padding-left: 2rem; }
+  .story-timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(212,175,55,0.1));
+  }
+  .timeline-item {
+    padding: 0 0 2.8rem 2rem;
+    position: relative;
+    cursor: none;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -0.3rem; top: 8px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .timeline-item.gold::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 10px rgba(212,175,55,0.5); }
+  .timeline-year {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .timeline-heading {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.75;
+  }
+  .story-right { display: flex; flex-direction: column; gap: 2.5rem; }
+  .story-quote-block {
+    position: relative;
+    padding: 2.5rem 2.5rem 2.5rem 3rem;
+    border: 1px solid var(--border);
+    background: radial-gradient(ellipse at top left, rgba(212,175,55,0.06) 0%, transparent 60%);
+  }
+  .story-quote-block::before {
+    content: '"';
+    position: absolute; top: -0.5rem; left: 1.5rem;
+    font-family: var(--serif);
+    font-size: 8rem;
+    color: var(--gold);
+    opacity: 0.25;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .story-quote {
+    font-family: var(--serif2);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.6;
+    font-style: italic;
+    position: relative; z-index: 1;
+  }
+  .story-quote-attr {
+    margin-top: 1.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .story-mission-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+  .story-mini-card {
+    background: var(--obsidian);
+    padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+    transition: background 0.3s ease;
+  }
+  .story-mini-card:hover { background: var(--obsidian-soft); }
+  .story-mini-icon { font-size: 1.4rem; }
+  .story-mini-title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .story-mini-text { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.65; }
+
+  /* ── SASH AFRIQUE CASE STUDY ── */
+  .sash-section { background: var(--obsidian); overflow: hidden; }
+  .sash-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .sash-left {
+    padding: 5rem;
+    display: flex; flex-direction: column; gap: 2rem;
+    border-right: 1px solid var(--border);
+  }
+  .sash-right {
+    background: linear-gradient(135deg, rgba(212,175,55,0.05) 0%, rgba(212,175,55,0.12) 100%);
+    padding: 5rem 4rem;
+    display: flex; flex-direction: column; gap: 2.2rem;
+    position: relative; overflow: hidden;
+  }
+  .sash-right::before {
+    content: 'SASH\AAFRIQUE';
+    white-space: pre;
+    position: absolute; right: -1rem; bottom: -2rem;
+    font-family: var(--serif);
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(212,175,55,0.04);
+    line-height: 0.9;
+    pointer-events: none;
+  }
+  .sash-right::after {
+    content: 'LTD';
+    position: absolute; right: 1rem; bottom: 8rem;
+    font-family: var(--serif);
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(212,175,55,0.04);
+    line-height: 0.9;
+    pointer-events: none;
+  }
+  .sash-label {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    align-self: flex-start;
+  }
+  .sash-h3 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+  }
+  .sash-h3 em { color: var(--gold); font-style: italic; }
+  .sash-desc {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.85;
+  }
+  .sash-pillars { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+  .sash-pillar {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--obsidian);
+    transition: background 0.3s ease;
+    cursor: none;
+  }
+  .sash-pillar:hover { background: var(--obsidian-soft); }
+  .sash-pillar-icon { font-size: 1rem; margin-top: 0.15rem; flex-shrink: 0; }
+  .sash-pillar-text strong {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .sash-pillar-text span { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+  .achiever-cards { position: relative; z-index: 1; }
+  .achiever-card {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    margin-bottom: 1px;
+    display: flex; align-items: center; gap: 1.5rem;
+    transition: border-color 0.3s ease, background 0.3s ease;
+    cursor: none;
+  }
+  .achiever-card:hover { border-color: var(--gold); background: rgba(212,175,55,0.06); }
+  .achiever-avatar {
+    width: 54px; height: 54px;
+    border: 1px solid var(--gold);
+    display: grid; place-items: center;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+    background: rgba(212,175,55,0.08);
+  }
+  .achiever-info strong {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--white);
+    display: block;
+  }
+  .achiever-info span {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .achiever-badge {
+    margin-left: auto;
+    background: var(--gold);
+    color: var(--obsidian);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    flex-shrink: 0;
+  }
+
+  /* ── BOOKING SECTION ── */
+  .booking-section { background: var(--obsidian-mid); border-top: 1px solid var(--border); }
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .booking-left { display: flex; flex-direction: column; gap: 2rem; }
+  .booking-services { display: flex; flex-direction: column; gap: 1px; background: var(--border); margin-top: 1rem; }
+  .service-item {
+    background: var(--obsidian);
+    padding: 1.3rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: none;
+    transition: background 0.3s ease;
+  }
+  .service-item:hover { background: var(--obsidian-soft); }
+  .service-name {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.04em;
+  }
+  .service-arrow { color: var(--gold); font-size: 0.9rem; }
+
+  /* FORM */
+  .booking-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-input, .form-select, .form-textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    padding: 0.9rem 1.2rem;
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease;
+    appearance: none;
+    border-radius: 0;
+    cursor: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--gold);
+    background: rgba(212,175,55,0.05);
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.2); }
+  .form-textarea { resize: none; min-height: 130px; }
+  .form-select { color: rgba(255,255,255,0.7); }
+  .form-select option { background: var(--obsidian-mid); color: var(--white); }
+  .form-submit {
+    background: var(--gold);
+    border: none;
+    color: var(--obsidian);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1.1rem 2.5rem;
+    cursor: none;
+    width: 100%;
+    position: relative; overflow: hidden;
+    transition: color 0.3s ease;
+    display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+  }
+  .form-submit::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--obsidian);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 0.45s cubic-bezier(.76,0,.24,1);
+    z-index: 0;
+  }
+  .form-submit:hover::before { transform: scaleX(1); transform-origin: left; }
+  .form-submit:hover { color: var(--gold); }
+  .form-submit span { position: relative; z-index: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--obsidian);
+    border-top: 1px solid var(--border);
+    padding: 4rem 5rem 2.5rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 3.5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-brand { display: flex; flex-direction: column; gap: 1.2rem; }
+  .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.35); line-height: 1.8; max-width: 280px; }
+  .footer-col-title {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 0.7rem; list-style: none; }
+  .footer-links a {
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.25s ease;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.08em;
+  }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+  .footer-socials { display: flex; gap: 1rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: grid; place-items: center;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: border-color 0.3s ease, color 0.3s ease;
+    cursor: none;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .ghana-flag-bar { display: flex; height: 4px; overflow: hidden; }
+  .ghana-flag-bar span { flex: 1; }
+  .ghana-flag-bar span:nth-child(1) { background: #006B3F; }
+  .ghana-flag-bar span:nth-child(2) { background: #FCD116; }
+  .ghana-flag-bar span:nth-child(3) { background: #CE1126; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 9rem 1.8rem 3rem; }
+    .hero-right { height: 60vw; max-height: 420px; }
+    .section-pad { padding: 5rem 1.8rem; }
+    .impact-grid, .story-grid, .sash-inner,
+    .booking-grid, .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+    .sash-left, .sash-right { padding: 2.5rem; }
+    .triple-grid { grid-template-columns: 1fr; }
+    .story-mission-cards { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 3rem 1.8rem 2rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">NB</div>
+    Naboat<span>54</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#impact">The Mission</a></li>
+    <li><a href="#story">The Story</a></li>
+    <li><a href="#sash">Sash Afrique</a></li>
+    <li><a href="#booking" class="nav-cta">Book Nana</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal">Pan-African Leadership · Accra, Ghana</div>
+
+    <h1 class="hero-h1 reveal">
+      Beyond
+      <em>Borders:</em>
+      <span class="outline-text">Validating</span><br>
+      African Excellence
+    </h1>
+
+    <p class="hero-sub reveal">
+      Solving the Triple Threat—Lack of Confidence, Unemployment, and Disconnection—
+      across all <strong style="color:var(--gold)">54 African nations</strong>, one Achiever at a time.
+    </p>
+
+    <div class="hero-actions reveal">
+      <a href="#impact" class="btn-primary"><span>Explore the Mission</span> <span>→</span></a>
+      <a href="#booking" class="btn-ghost"><span>Book the Growth Leader</span></a>
+    </div>
+
+    <div class="hero-stats reveal">
+      <div>
+        <span class="hero-stat-num">54</span>
+        <span class="hero-stat-label">Nations to Impact</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">1</span>
+        <span class="hero-stat-label">Countries Active</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">∞</span>
+        <span class="hero-stat-label">Achievers to Celebrate</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-bg"></div>
+      <img src="IMG_0473.jpeg" alt="Nana Boateng — Naboat54" class="hero-photo" />
+      <div class="hero-photo-badge">
+        <strong>54</strong>
+        <small>Nation Vision</small>
+      </div>
+      <div class="hero-flag-accent">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Beyond Borders</span>
+    <span class="dot">Validating African Excellence</span>
+    <span class="dot">54 Nations</span>
+    <span class="dot">Sash Afrique Ltd</span>
+    <span class="dot">Growth Leadership</span>
+    <span class="dot">Pan-African Vision</span>
+    <span class="dot">Beyond Borders</span>
+    <span class="dot">Validating African Excellence</span>
+    <span class="dot">54 Nations</span>
+    <span class="dot">Sash Afrique Ltd</span>
+    <span class="dot">Growth Leadership</span>
+    <span class="dot">Pan-African Vision</span>
+  </div>
+</div>
+
+<!-- 54-IMPACT MAP -->
+<section class="impact-section section-pad" id="impact">
+  <div class="impact-grid">
+    <div class="impact-left">
+      <div class="reveal">
+        <div class="section-label">Continental Progress Tracker</div>
+        <h2 class="section-h2">The <em>54-Nation</em><br>Impact Map</h2>
+      </div>
+      <p class="impact-desc reveal">
+        A living record of Nana's mission to step foot in, uplift, and connect with changemakers
+        across every sovereign nation on the African continent.
+      </p>
+
+      <!-- Progress Bar -->
+      <div class="progress-container reveal">
+        <div class="progress-header">
+          <span class="progress-title">Continental Coverage</span>
+          <span class="progress-fraction">1 <sub>/ 54</sub></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-legend">
+          <span>0 Nations</span>
+          <span>1.85% Complete</span>
+          <span>54 Nations</span>
+        </div>
+      </div>
+
+      <!-- Regions -->
+      <div class="regions-list reveal">
+        <div class="region-row active">
+          <div class="region-left">
+            <div class="region-dot"></div>
+            <span class="region-name">West Africa</span>
+          </div>
+          <span class="region-count">1 / 16 Nations ✦</span>
+        </div>
+        <div class="region-row">
+          <div class="region-left">
+            <div class="region-dot"></div>
+            <span class="region-name">East Africa</span>
+          </div>
+          <span class="region-count">0 / 14 Nations</span>
+        </div>
+        <div class="region-row">
+          <div class="region-left">
+            <div class="region-dot"></div>
+            <span class="region-name">North Africa</span>
+          </div>
+          <span class="region-count">0 / 7 Nations</span>
+        </div>
+        <div class="region-row">
+          <div class="region-left">
+            <div class="region-dot"></div>
+            <span class="region-name">Central Africa</span>
+          </div>
+          <span class="region-count">0 / 9 Nations</span>
+        </div>
+        <div class="region-row">
+          <div class="region-left">
+            <div class="region-dot"></div>
+            <span class="region-name">Southern Africa</span>
+          </div>
+          <span class="region-count">0 / 8 Nations</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="impact-map-right reveal-right">
+      <div class="africa-map-container">
+        <!-- Simplified Africa SVG silhouette with Ghana highlighted -->
+        <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+          <!-- Africa outline -->
+          <path class="country-rest" d="M190,18 L215,20 L238,16 L258,22 L272,18 L285,24 L298,20 L308,28 L315,38 L310,52 L318,62 L325,76 L330,90 L328,106 L335,118 L338,132 L335,146 L340,160 L342,176 L338,188 L342,200 L340,214 L335,226 L330,240 L325,252 L318,264 L310,276 L302,288 L295,300 L288,312 L278,324 L268,336 L258,348 L246,360 L234,372 L222,382 L210,392 L198,400 L185,406 L172,410 L160,408 L148,402 L136,394 L124,384 L112,372 L102,360 L92,346 L82,332 L74,318 L66,304 L60,290 L56,276 L54,262 L58,248 L62,234 L68,220 L72,206 L70,192 L68,178 L72,164 L76,150 L74,136 L72,122 L78,108 L86,96 L88,82 L92,70 L100,58 L108,46 L118,36 L130,26 L143,20 L158,16 L174,16 Z" />
+          <!-- Ghana highlighted -->
+          <path class="country-highlight" d="M150,230 L162,226 L175,228 L183,236 L186,248 L182,260 L174,266 L163,268 L152,264 L144,256 L142,244 L147,234 Z" />
+          <!-- Ghana label -->
+          <text x="164" y="280" text-anchor="middle" font-family="'Playfair Display', serif" font-size="11" fill="#D4AF37" font-weight="700">Ghana</text>
+          <line x1="164" y1="268" x2="164" y2="275" stroke="#D4AF37" stroke-width="1" />
+          <!-- Pulse rings -->
+          <circle cx="164" cy="248" r="18" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="1">
+            <animate attributeName="r" values="14;26;14" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="164" cy="248" r="30" fill="none" stroke="rgba(212,175,55,0.15)" stroke-width="1">
+            <animate attributeName="r" values="18;36;18" dur="2.5s" begin="0.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" begin="0.5s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+        <p class="map-caption">Active: <strong>Ghana</strong> — Nation 1 of 54</p>
+      </div>
+
+      <div class="mission-pulse">
+        <div class="pulse-dot"></div>
+        <p class="pulse-text">The journey begins in Accra. <strong>Next destination TBA</strong> — follow the expansion as it unfolds across the continent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIPLE IMPACT -->
+<section class="impact-cards-section section-pad">
+  <div class="cards-header">
+    <div class="section-label reveal">The Triple Threat Solution</div>
+    <h2 class="section-h2 reveal" style="max-width:none; text-align:center">
+      Three <em>Pillars</em> of African Leadership
+    </h2>
+  </div>
+
+  <div class="triple-grid reveal">
+    <div class="impact-card">
+      <div class="card-number">01</div>
+      <div class="card-icon">🔥</div>
+      <h3 class="card-title">Building <em>Confidence</em></h3>
+      <p class="card-body">
+        African youth are conditioned to doubt their own brilliance. We dismantle imposter syndrome
+        through immersive leadership experiences, mentorship frameworks, and visible representation
+        that proves excellence is indigenous to this continent.
+      </p>
+      <div class="card-metric">
+        <span class="card-metric-num">∞</span>
+        <span class="card-metric-label">Potential unlocked</span>
+      </div>
+    </div>
+
+    <div class="impact-card">
+      <div class="card-number">02</div>
+      <div class="card-icon">💼</div>
+      <h3 class="card-title">Creating <em>Opportunities</em></h3>
+      <p class="card-body">
+        Unemployment is not a talent gap—it's a system gap. We bridge it by connecting skilled
+        Africans to networks, platforms, and partnerships that transform raw potential into
+        economic power across every region.
+      </p>
+      <div class="card-metric">
+        <span class="card-metric-num">54</span>
+        <span class="card-metric-label">Nations of opportunity</span>
+      </div>
+    </div>
+
+    <div class="impact-card">
+      <div class="card-number">03</div>
+      <div class="card-icon">🌍</div>
+      <h3 class="card-title">Forging <em>Connection</em></h3>
+      <p class="card-body">
+        Isolation kills vision. We build the continent's most powerful peer network—a living,
+        breathing ecosystem where African achievers find each other, collaborate without borders,
+        and amplify each other's impact.
+      </p>
+      <div class="card-metric">
+        <span class="card-metric-num">1B+</span>
+        <span class="card-metric-label">Africans to connect</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER STORY -->
+<section class="story-section section-pad" id="story">
+  <div class="story-grid">
+    <div class="story-left reveal-left">
+      <div class="section-label">Founder Story</div>
+      <h2 class="section-h2">From <em>Survival</em><br>to a<br>Continental <em>Vision</em></h2>
+
+      <div class="story-timeline" style="margin-top:2.5rem">
+        <div class="timeline-item">
+          <div class="timeline-year">The Beginning</div>
+          <div class="timeline-heading">Graphic Design at UPSA</div>
+          <p class="timeline-desc">What started as survival freelancing — designing logos, flyers, and brand materials to fund university life — became the first lesson: African talent is world-class. It just needs a stage.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">The Pivot</div>
+          <div class="timeline-heading">Discovering Leadership as a Calling</div>
+          <p class="timeline-desc">The realization struck: Ghana and Africa at large wasn't short on talent. It was short on systems that celebrated and elevated that talent. That insight became the blueprint.</p>
+        </div>
+        <div class="timeline-item gold">
+          <div class="timeline-year">The Launch</div>
+          <div class="timeline-heading">Founding Sash Afrique Ltd</div>
+          <p class="timeline-desc">Sash Afrique was born — a platform to formally recognize, celebrate, and amplify African achievers. The sash is not just fabric; it is a declaration of excellence.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">The Horizon</div>
+          <div class="timeline-heading">The Naboat54 Vision</div>
+          <p class="timeline-desc">54 nations. One mission. Building the infrastructure of African confidence, career, and community — from Accra to Algiers, Lagos to Lilongwe.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-right reveal-right">
+      <div class="story-quote-block">
+        <p class="story-quote">
+          "I started designing to survive university. I ended up designing a movement. 
+          Africa doesn't need to be fixed — it needs to be celebrated, connected, and unleashed."
+        </p>
+        <p class="story-quote-attr">— Nana Boateng, Founder · Sash Afrique Ltd</p>
+      </div>
+
+      <div class="story-mission-cards">
+        <div class="story-mini-card">
+          <div class="story-mini-icon">🎓</div>
+          <div class="story-mini-title">UPSA Graduate</div>
+          <p class="story-mini-text">University of Professional Studies, Accra — where the hustle began and the vision took shape.</p>
+        </div>
+        <div class="story-mini-card">
+          <div class="story-mini-icon">🏢</div>
+          <div class="story-mini-title">Founder & CEO</div>
+          <p class="story-mini-text">Sash Afrique Ltd — Ghana's premier platform for celebrating African excellence.</p>
+        </div>
+        <div class="story-mini-card">
+          <div class="story-mini-icon">🎤</div>
+          <div class="story-mini-title">Growth Leader</div>
+          <p class="story-mini-text">Speaker, consultant, and coach for youth leadership and professional development across Africa.</p>
+        </div>
+        <div class="story-mini-card">
+          <div class="story-mini-icon">🌍</div>
+          <div class="story-mini-title">Pan-African</div>
+          <p class="story-mini-text">Building bridges between the 54 nations — one conversation, one celebration, one sash at a time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SASH AFRIQUE CASE STUDY -->
+<section class="sash-section section-pad" id="sash">
+  <div class="section-label reveal">Proof of Concept</div>
+  <h2 class="section-h2 reveal" style="margin-bottom:3rem">Sash Afrique: <em>The Blueprint</em><br>in Action</h2>
+
+  <div class="sash-inner reveal">
+    <div class="sash-left">
+      <div class="sash-label">✦ Case Study</div>
+      <h3 class="sash-h3">Where <em>Achievement</em><br>Gets Its Crown</h3>
+      <p class="sash-desc">
+        Sash Afrique Ltd is the living proof that celebrating African talent creates tangible
+        economic and social impact. Every sash presented is a documented act of recognition —
+        a signal to the continent that Africa's achievers are seen, valued, and connected.
+      </p>
+
+      <div class="sash-pillars">
+        <div class="sash-pillar">
+          <div class="sash-pillar-icon">🏅</div>
+          <div class="sash-pillar-text">
+            <strong>Recognition Ceremonies</strong>
+            <span>Formal events honouring top performers in education, business & community leadership</span>
+          </div>
+        </div>
+        <div class="sash-pillar">
+          <div class="sash-pillar-icon">🔗</div>
+          <div class="sash-pillar-text">
+            <strong>Network Activation</strong>
+            <span>Connecting achievers to opportunities, mentors, and collaborators across the continent</span>
+          </div>
+        </div>
+        <div class="sash-pillar">
+          <div class="sash-pillar-icon">📣</div>
+          <div class="sash-pillar-text">
+            <strong>Media Amplification</strong>
+            <span>Storytelling and digital presence strategies that make African excellence unmissable</span>
+          </div>
+        </div>
+        <div class="sash-pillar">
+          <div class="sash-pillar-icon">📦</div>
+          <div class="sash-pillar-text">
+            <strong>The Sash Package</strong>
+            <span>Custom sash, award box, and certificate — a tangible symbol of continental achievement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sash-right">
+      <div class="section-label" style="color:var(--gold)">Featured Achievers</div>
+      <p style="font-size:0.85rem; color:rgba(255,255,255,0.4); margin-top:-1rem">Africans who have been celebrated by the Sash Afrique platform</p>
+
+      <div class="achiever-cards">
+        <div class="achiever-card">
+          <div class="achiever-avatar">AB</div>
+          <div class="achiever-info">
+            <strong>Ama Boateng</strong>
+            <span>Tech Entrepreneur · Accra, GH</span>
+          </div>
+          <div class="achiever-badge">Sashed</div>
+        </div>
+        <div class="achiever-card">
+          <div class="achiever-avatar">KO</div>
+          <div class="achiever-info">
+            <strong>Kofi Owusu</strong>
+            <span>Youth Advocate · Kumasi, GH</span>
+          </div>
+          <div class="achiever-badge">Sashed</div>
+        </div>
+        <div class="achiever-card">
+          <div class="achiever-avatar">FA</div>
+          <div class="achiever-info">
+            <strong>Fatima Asante</strong>
+            <span>Social Innovator · Tamale, GH</span>
+          </div>
+          <div class="achiever-badge">Sashed</div>
+        </div>
+        <div class="achiever-card" style="border-style:dashed; opacity:0.5; cursor:default">
+          <div class="achiever-avatar" style="border-style:dashed; color:rgba(212,175,55,0.4)">?</div>
+          <div class="achiever-info">
+            <strong>Your Name Here</strong>
+            <span>Your Country · Your Legacy</span>
+          </div>
+          <div class="achiever-badge" style="background:transparent; border:1px solid var(--gold); color:var(--gold)">Next?</div>
+        </div>
+      </div>
+
+      <a href="#booking" class="btn-primary" style="align-self:flex-start; margin-top:0.5rem; position:relative; z-index:1">
+        <span>Nominate an Achiever</span> <span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section section-pad" id="booking">
+  <div class="booking-grid">
+    <div class="booking-left reveal-left">
+      <div class="section-label">Speaker & Consultant</div>
+      <h2 class="section-h2">Book the<br><em>Growth Leader</em></h2>
+      <p style="font-size:0.9rem; color:rgba(255,255,255,0.45); line-height:1.85; max-width:400px">
+        Bring Nana Boateng to your conference, institution, or boardroom. 
+        Whether you need a keynote that shifts mindsets, a workshop that builds real skills, 
+        or a strategic consultation — this is your entry point.
+      </p>
+
+      <div class="booking-services">
+        <div class="service-item">
+          <span class="service-name">🎤 &nbsp; Keynote Speaking</span>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-item">
+          <span class="service-name">🧠 &nbsp; Leadership Workshops</span>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-item">
+          <span class="service-name">🤝 &nbsp; Brand Consulting</span>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-item">
+          <span class="service-name">🏅 &nbsp; Sash Afrique Partnership</span>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-item">
+          <span class="service-name">🌍 &nbsp; Pan-African Collaboration</span>
+          <span class="service-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-right">
+      <form class="booking-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Your full name" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Organisation</label>
+            <input type="text" class="form-input" placeholder="Company / Institution" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="your@email.com" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Country</label>
+            <input type="text" class="form-input" placeholder="Your country" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Service Required</label>
+          <select class="form-select form-input">
+            <option value="">Select a service...</option>
+            <option>Keynote Speaking</option>
+            <option>Leadership Workshop</option>
+            <option>Brand Consulting</option>
+            <option>Sash Afrique Partnership</option>
+            <option>Pan-African Collaboration</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Tell Nana More</label>
+          <textarea class="form-textarea form-input" placeholder="Describe your event, goals, and vision..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          <span>✦ Send Booking Request</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ghana-flag-bar"><span></span><span></span><span></span></div>
+  <div style="height:3rem"></div>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none">
+        <div class="nav-logo-mark">NB</div>
+        Naboat<span style="color:var(--gold)">54</span>
+      </a>
+      <p>Building the infrastructure of African confidence, career, and community — across all 54 nations of this great continent.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" title="Instagram">in</a>
+        <a href="#" class="social-link" title="LinkedIn">Li</a>
+        <a href="#" class="social-link" title="X/Twitter">𝕏</a>
+        <a href="#" class="social-link" title="YouTube">▶</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#impact">The Mission</a></li>
+        <li><a href="#story">Founder Story</a></li>
+        <li><a href="#sash">Sash Afrique</a></li>
+        <li><a href="#booking">Book Nana</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Sash Afrique</div>
+      <ul class="footer-links">
+        <li><a href="#">About the Brand</a></li>
+        <li><a href="#">Nominate an Achiever</a></li>
+        <li><a href="#">Partner With Us</a></li>
+        <li><a href="#">Shop the Sash</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">54 Nations</div>
+      <ul class="footer-links">
+        <li><a href="#">West Africa</a></li>
+        <li><a href="#">East Africa</a></li>
+        <li><a href="#">North Africa</a></li>
+        <li><a href="#">Southern Africa</a></li>
+        <li><a href="#">Central Africa</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Naboat54 · Nana Boateng · Sash Afrique Ltd · Accra, Ghana</span>
+    <span>Built for <a href="#">African Excellence</a></span>
+  </div>
+</footer>
+
+<script>
+/* ── CUSTOM CURSOR ── */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a, button, .impact-card, .region-row, .sash-pillar, .achiever-card, .service-item, .form-input, .form-select, .form-textarea').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('active'); ring.classList.add('active'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('active'); ring.classList.remove('active'); });
+});
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => ro.observe(r));
+
+/* ── PROGRESS BAR ANIMATION ── */
+const fillEl = document.getElementById('progressFill');
+const progressObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    setTimeout(() => { fillEl.style.width = '1.85%'; }, 400);
+    progressObs.disconnect();
+  }
+}, { threshold: 0.5 });
+progressObs.observe(fillEl);
+
+/* ── FORM SUBMIT ── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.innerHTML = '<span>✦ Request Received — Nana Will Reach Out</span>';
+  btn.style.background = '#2a2a2a';
+  btn.style.color = 'var(--gold)';
+  btn.style.border = '1px solid var(--gold)';
+  setTimeout(() => {
+    btn.innerHTML = '<span>✦ Send Booking Request</span>';
+    btn.style.background = '';
+    btn.style.color = '';
+    btn.style.border = '';
+    e.target.reset();
+  }, 4000);
+}
+
+/* ── HERO NUMBER COUNTER ── */
+function animateCounter(el, end, duration = 1800) {
+  let start = 0, step = duration / end;
+  const timer = setInterval(() => {
+    start++;
+    el.textContent = start;
+    if (start >= end) clearInterval(timer);
+  }, step);
+}
+</script>
+</body>
+</html>
